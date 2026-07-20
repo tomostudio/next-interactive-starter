@@ -2,7 +2,7 @@ import type { ReactNode } from "react"
 
 import "@/styles/tailwind.css"
 import "@/styles/main.scss"
-import Providers from "./providers"
+import Wrapper from "./wrapper"
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
@@ -61,7 +61,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <Providers>{children}</Providers>
+        <Wrapper>{children}</Wrapper>
       </body>
     </html>
   )

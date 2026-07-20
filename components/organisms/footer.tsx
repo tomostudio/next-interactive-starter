@@ -1,6 +1,10 @@
 import Container from "@/components/atoms/container"
 
-export default function Footer() {
+export type FooterData = {
+  credits?: string
+}
+
+export default function Footer({ footerData }: { footerData?: FooterData }) {
   return (
     <footer className="mb-4">
       <Container>
@@ -42,6 +46,10 @@ export default function Footer() {
                 </a>
               </span>
             </div>
+
+            {footerData?.credits ? (
+              <div className="ml-auto block">{footerData.credits}</div>
+            ) : null}
           </div>
         </div>
       </Container>

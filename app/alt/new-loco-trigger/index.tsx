@@ -3,8 +3,6 @@
 import { domAnimation, LazyMotion, m } from "framer-motion"
 import { useRef } from "react"
 import { LocomotiveScrollProvider } from "react-locomotive-scroll"
-import Footer from "@/components/organisms/footer"
-import Header from "@/components/organisms/header"
 import PushScrollGlobal from "@/components/organisms/push-scroll-global"
 import Layout from "@/components/templates/layout"
 import { fade } from "@/constants/transitions"
@@ -16,7 +14,7 @@ export default function NewLocoTriggerPageContent() {
   const containerRef = useRef(null)
 
   return (
-    <Layout>
+    <Layout withoutPadding withoutMaxWidth>
       <LocomotiveScrollProvider
         options={{
           smooth: false,
@@ -37,7 +35,6 @@ export default function NewLocoTriggerPageContent() {
           className="test test2 test3"
         >
           <div data-scroll-section>
-            <Header />
             <LazyMotion features={domAnimation}>
               <m.div initial="initial" animate="enter" exit="exit">
                 <HeroSection
@@ -45,15 +42,11 @@ export default function NewLocoTriggerPageContent() {
                   lineClassName="w-full h-full line bg-yellow-200 bg-opacity-100"
                 />
 
-                <m.main
+                <m.div
                   variants={fade}
                   className="mb-12 md:mb-16 xl:mb-24 pt-24 md:pt-20"
                 >
                   <DemoArticle title="SCROLL TRIGGER NO LOCOMOTIVE NEW TRIGGER" />
-                </m.main>
-
-                <m.div variants={fade}>
-                  <Footer />
                 </m.div>
               </m.div>
             </LazyMotion>

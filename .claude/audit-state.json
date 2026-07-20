@@ -19,13 +19,43 @@
     {
       "id": "utils--missing-cn-fetchpagedata-fetchmetadata",
       "at": "2026-07-20",
-      "note": "ketiganya dibuat sesuai kontrak; cn.ts BELUM bisa dikompilasi sampai `yarn add clsx tailwind-merge` dijalankan (disk penuh saat audit)"
+      "note": "ketiganya dibuat sesuai kontrak; cn.ts BELUM bisa dikompilasi sampai `yarn add clsx tailwind-merge` dijalankan"
+    },
+    {
+      "id": "sanity-env--incomplete-contract",
+      "at": "2026-07-20",
+      "note": "token (server-only, tanpa NEXT_PUBLIC_) ditambahkan, projectId di-lowercase, useCdn -> true"
+    },
+    {
+      "id": "app-providers--not-wrapper-contract",
+      "at": "2026-07-20",
+      "note": "providers.tsx -> app/wrapper.tsx; Header diangkat ke luar Suspense & PageAnimatePresence dan dihapus dari 8 page; HOC frozen-route + page-animate-presence dibuat; /admin dikecualikan"
+    },
+    {
+      "id": "templates-layout--stub",
+      "at": "2026-07-20",
+      "note": "Layout diimplementasikan (main + Container + Footer + props); Footer manual dihapus dari 8 page; m.main diganti m.div agar tidak ada <main> bersarang"
+    },
+    {
+      "id": "atoms-container--wrong-padding-no-props",
+      "at": "2026-07-20",
+      "note": "padding/max-width sesuai kontrak, props withoutPadding/withoutMaxWidth/outerClassName/innerClassName, gabung lewat cn(); kelas mati max-w-screen-3xl dibuang"
+    },
+    {
+      "id": "sanity-config-cli--wrong-extension",
+      "at": "2026-07-20",
+      "note": "sanity.config.js -> .tsx (+ icon: StudioLogo), sanity.cli.js -> .ts, sanity/components/studio-logo.tsx dibuat"
+    },
+    {
+      "id": "sanity-deskstructure--flat-file",
+      "at": "2026-07-20",
+      "note": "dipecah jadi folder: index.tsx + post-section.tsx + settings-section.tsx + constants.ts (hiddenDocumentTypes)"
     }
   ],
   "pending": [
     {
       "id": "utils-cn--deps-not-installed",
-      "note": "Jalankan `yarn add clsx tailwind-merge` setelah disk dikosongkan. Sampai itu, `yarn typecheck` dan `yarn build` gagal di utils/cn.ts."
+      "note": "Jalankan `yarn add clsx tailwind-merge`. Sampai itu `yarn typecheck` dan `yarn build` gagal di utils/cn.ts, dan container.tsx + templates/layout.tsx ikut terpengaruh karena mengimpor cn. Pakai yarn, JANGAN npm: react-locomotive-scroll@0.2.2 minta peer react ^18 sedangkan project di react 19, npm menolak kecuali --legacy-peer-deps dan itu akan membuat package-lock.json bersaing dengan yarn.lock."
     }
   ]
 }
