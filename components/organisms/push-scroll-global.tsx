@@ -1,5 +1,3 @@
-// @ts-nocheck
-
 import { useEffect } from "react"
 import { useLocomotiveScroll } from "react-locomotive-scroll"
 import { useAppContext } from "@/context/state"
@@ -15,12 +13,12 @@ export default function PushScrollGlobal() {
 
     setScrollState(scroll)
 
-    const onScroll = (eventDetail) => {
+    const onScroll = (eventDetail: unknown) => {
       const event = new CustomEvent("LocoScroll", { detail: eventDetail })
       window.dispatchEvent(event)
     }
 
-    const onCall = (target, enter, element) => {
+    const onCall = (target: unknown, enter: unknown, element: unknown) => {
       const event = new CustomEvent("LocoCall", {
         detail: { target, enter, element },
       })

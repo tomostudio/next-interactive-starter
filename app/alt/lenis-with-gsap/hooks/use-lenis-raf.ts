@@ -1,9 +1,8 @@
-// @ts-nocheck
 import Lenis from "@studio-freight/lenis"
 import { useEffect, useRef } from "react"
 
 export default function useLenisRaf() {
-  const lenis = useRef(null)
+  const lenis = useRef<Lenis | null>(null)
 
   useEffect(() => {
     lenis.current = new Lenis({
@@ -12,7 +11,7 @@ export default function useLenisRaf() {
     })
 
     let rafId = 0
-    const raf = (time) => {
+    const raf = (time: number) => {
       lenis.current?.raf(time)
       rafId = requestAnimationFrame(raf)
     }

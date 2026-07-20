@@ -1,4 +1,3 @@
-// @ts-nocheck
 import Container from "@/components/atoms/container"
 import Description from "./description"
 import Title from "./title"

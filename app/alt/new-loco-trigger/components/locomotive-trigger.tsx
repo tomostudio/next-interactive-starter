@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client"
 
 import { gsap } from "gsap/dist/gsap"

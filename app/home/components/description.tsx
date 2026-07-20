@@ -1,4 +1,3 @@
-// @ts-nocheck
 export default function Description() {
   return (
     <div className="content max-w-3xl space-y-6">

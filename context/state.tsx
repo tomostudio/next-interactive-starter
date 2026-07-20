@@ -1,18 +1,39 @@
-// @ts-nocheck
-import { createContext, useContext, useState } from "react"
+"use client"
 
-const AppContext = createContext()
+import {
+  createContext,
+  type Dispatch,
+  type ReactNode,
+  type SetStateAction,
+  useContext,
+  useMemo,
+  useState,
+} from "react"
 
-export function ContextWrapper({ children }) {
-  const [scrollState, setScrollState] = useState(null)
+/** Instance locomotive-scroll yang aktif; null sebelum scroll ter-init. */
+type ScrollState = unknown
 
-  return (
-    <AppContext.Provider value={{ scrollState, setScrollState }}>
-      {children}
-    </AppContext.Provider>
-  )
+type AppContextValue = {
+  scrollState: ScrollState
+  setScrollState: Dispatch<SetStateAction<ScrollState>>
+}
+
+const AppContext = createContext<AppContextValue | null>(null)
+
+export function ContextWrapper({ children }: { children: ReactNode }) {
+  const [scrollState, setScrollState] = useState<ScrollState>(null)
+
+  const value = useMemo(() => ({ scrollState, setScrollState }), [scrollState])
+
+  return <AppContext.Provider value={value}>{children}</AppContext.Provider>
 }
 
 export function useAppContext() {
-  return useContext(AppContext)
+  const context = useContext(AppContext)
+
+  if (!context) {
+    throw new Error("useAppContext harus dipakai di dalam <ContextWrapper>")
+  }
+
+  return context
 }

@@ -1,13 +1,13 @@
-// @ts-nocheck
 "use client"
 
-import { gsap } from "gsap/dist/gsap"
 import { useEffect } from "react"
-import applyAnimation from "@/utils/apply-animation"
+import applyAnimation, { type AnimationInput } from "@/utils/apply-animation"
 
-export default function useScrollTriggerApplyAnimation(animationObj) {
+export default function useScrollTriggerApplyAnimation(
+  animationObj: AnimationInput,
+) {
   useEffect(() => {
-    const animation = applyAnimation({ animation: animationObj, gsap: gsap })
+    const animation = applyAnimation({ animation: animationObj })
     return () => animation.revert()
   }, [animationObj])
 }

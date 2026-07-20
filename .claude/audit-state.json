@@ -1,0 +1,31 @@
+{
+  "ignored": [],
+  "fixed": [
+    {
+      "id": "sanity-lib-client--missing-published-perspective",
+      "at": "2026-07-20",
+      "note": "perspective: \"published\" ditambahkan ke createClient"
+    },
+    {
+      "id": "repo--ts-nocheck-everywhere",
+      "at": "2026-07-20",
+      "note": "@ts-nocheck dihapus dari 84 file, strict: true, script typecheck ditambahkan; tsc bersih kecuali utils/cn.ts yang menunggu install clsx + tailwind-merge"
+    },
+    {
+      "id": "app-pages--missing-revalidate",
+      "at": "2026-07-20",
+      "note": "export const revalidate = 60 di 8 page.tsx"
+    },
+    {
+      "id": "utils--missing-cn-fetchpagedata-fetchmetadata",
+      "at": "2026-07-20",
+      "note": "ketiganya dibuat sesuai kontrak; cn.ts BELUM bisa dikompilasi sampai `yarn add clsx tailwind-merge` dijalankan (disk penuh saat audit)"
+    }
+  ],
+  "pending": [
+    {
+      "id": "utils-cn--deps-not-installed",
+      "note": "Jalankan `yarn add clsx tailwind-merge` setelah disk dikosongkan. Sampai itu, `yarn typecheck` dan `yarn build` gagal di utils/cn.ts."
+    }
+  ]
+}

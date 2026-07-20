@@ -1,11 +1,16 @@
-// @ts-nocheck
+import type { Metadata } from "next"
+import { fetchMetadata } from "@/utils/fetchMetadata"
 import NewTriggerPageContent from "."
 
-export const metadata = {
-  title: "New Trigger",
-  alternates: {
-    canonical: "/alt/new-trigger",
-  },
+export const revalidate = 60
+
+export async function generateMetadata(): Promise<Metadata> {
+  const metadata = await fetchMetadata(null, "New Trigger")
+
+  return {
+    ...metadata,
+    alternates: { canonical: "/alt/new-trigger" },
+  }
 }
 
 export default function Page() {

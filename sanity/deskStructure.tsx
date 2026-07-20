@@ -1,18 +1,23 @@
-// @ts-nocheck
 import {
   BiBookOpen,
   BiCard,
   BiCaretDownSquare,
   BiSliderAlt,
 } from "react-icons/bi"
+import type { StructureBuilder, StructureResolverContext } from "sanity/desk"
 
-const deskStructure = (S, _context) =>
+const deskStructure = (
+  S: StructureBuilder,
+  _context: StructureResolverContext,
+) =>
   S.list()
     .title("Content")
     .items([
       ...S.documentTypeListItems().filter(
-        (listItem) =>
-          !["postList", "footer", "generalSettings"].includes(listItem.getId()),
+        (listItem: { getId: () => string | undefined }) =>
+          !["postList", "footer", "generalSettings"].includes(
+            listItem.getId() ?? "",
+          ),
       ),
       S.documentTypeListItem("postList").icon(() => <BiBookOpen />),
       S.listItem()

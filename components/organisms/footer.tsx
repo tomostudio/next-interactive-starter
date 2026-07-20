@@ -1,4 +1,3 @@
-// @ts-nocheck
 import Container from "@/components/atoms/container"
 
 export default function Footer() {

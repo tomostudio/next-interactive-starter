@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { defineType } from "sanity"
 
 export default defineType({
@@ -69,7 +68,11 @@ export default defineType({
           hidden: ({ parent }) => parent?.option,
           validation: (Rule) =>
             Rule.custom((field, context) =>
-              !context?.parent?.option ? (field ? true : "Required") : true,
+              !(context?.parent as { option?: boolean })?.option
+                ? field
+                  ? true
+                  : "Required"
+                : true,
             ),
         },
         {
@@ -81,7 +84,11 @@ export default defineType({
             Rule.uri({
               scheme: ["http", "https"],
             }).custom((field, context) =>
-              context?.parent?.option ? (field ? true : "Required") : true,
+              (context?.parent as { option?: boolean })?.option
+                ? field
+                  ? true
+                  : "Required"
+                : true,
             ),
         },
       ],

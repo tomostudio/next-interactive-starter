@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { defineType } from "sanity"
 
 export default defineType({
@@ -22,10 +21,10 @@ export default defineType({
         maxLength: 96,
       },
       validation: (Rule) =>
-        Rule.custom((slug) => {
+        Rule.custom((slug: { current?: string } | undefined) => {
           const regex = /^[a-z0-9](?:[a-z0-9]|-(?=[a-z0-9])){2,}$/i
           if (slug) {
-            if (slug.current.match(regex) !== null) {
+            if (slug.current?.match(regex) != null) {
               return true
             } else {
               return "Not a valid slug"

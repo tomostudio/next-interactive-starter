@@ -1,4 +1,3 @@
-// @ts-nocheck
 export const animationObj = {
   "(min-width: 751px)": [
     () => {

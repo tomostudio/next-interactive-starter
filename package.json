@@ -29,7 +29,8 @@
     "session:status": "node ./scripts/start-session.mjs",
     "lint": "biome check .",
     "format": "biome format --write .",
-    "check:write": "biome check --write ."
+    "check:write": "biome check --write .",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@sanity/client": "^7.20.0",

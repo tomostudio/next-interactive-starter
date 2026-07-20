@@ -1,7 +1,10 @@
-// @ts-nocheck
-const isFunction = (functionToCheck) => {
+/** Type guard — dipakai untuk mempersempit tipe sebelum sebuah nilai dipanggil. */
+const isFunction = (
+  functionToCheck: unknown,
+): functionToCheck is (...args: never[]) => unknown => {
   return (
-    functionToCheck && {}.toString.call(functionToCheck) === "[object Function]"
+    Boolean(functionToCheck) &&
+    {}.toString.call(functionToCheck) === "[object Function]"
   )
 }
 

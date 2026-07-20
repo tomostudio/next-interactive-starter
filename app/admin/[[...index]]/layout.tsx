@@ -1,4 +1,5 @@
-// @ts-nocheck
+import type { ReactNode } from "react"
+
 export const metadata = {
   title: "Sanity Studio",
   robots: {
@@ -7,6 +8,6 @@ export const metadata = {
   },
 }
 
-export default function StudioLayout({ children }) {
+export default function StudioLayout({ children }: { children: ReactNode }) {
   return children
 }

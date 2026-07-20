@@ -1,4 +1,3 @@
-// @ts-nocheck
 import Link from "next/link"
 import Container from "@/components/atoms/container"
 

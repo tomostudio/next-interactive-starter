@@ -1,4 +1,3 @@
-// @ts-nocheck
-export default function Line({ className }) {
+export default function Line({ className }: { className?: string }) {
   return <div className={className} />
 }
