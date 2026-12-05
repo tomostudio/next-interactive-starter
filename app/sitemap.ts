@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next"
 import { SITE_BASE_URL } from "@/utils/siteUrl"
 
-/** Tambahkan route baru (dan halaman dinamis dari Sanity) di sini. */
+/** Add new routes (and dynamic pages from Sanity) here. */
 const ROUTES = ["/"]
 
 export default function sitemap(): MetadataRoute.Sitemap {

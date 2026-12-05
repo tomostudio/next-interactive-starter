@@ -1,3 +1,3 @@
-// Dokumen dengan banyak entri (mis. projectList, newsList) — satu file per schema,
-// lalu export di sini: export { default as projectList } from "./projectList"
+// Documents with many entries (e.g. projectList, newsList) — one file per schema,
+// then export it here: export { default as projectList } from "./projectList"
 export {}

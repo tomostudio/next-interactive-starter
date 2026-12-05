@@ -13,17 +13,17 @@ export default function ErrorPage({
     <Layout withoutFooter mainClassName="min-h-screen justify-center">
       <div className="flex min-h-screen flex-col items-start justify-center gap-4">
         <span className="text-6xl">Oops</span>
-        <p>Terjadi kesalahan saat memuat halaman.</p>
+        <p>Something went wrong while loading this page.</p>
         <div className="flex gap-4">
           <button
             type="button"
             onClick={reset}
             className="underline underline-offset-2"
           >
-            Coba lagi
+            Try again
           </button>
           <Link href="/" className="underline underline-offset-2">
-            Kembali ke beranda
+            Back to home
           </Link>
         </div>
       </div>

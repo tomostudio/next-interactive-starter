@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Design token project (warna, font, breakpoint). Tailwind v4: tidak ada tailwind.config.js. */
+/* Project design tokens (colors, fonts, breakpoints). Tailwind v4: no tailwind.config.js. */
 @theme {
   --color-black: #111111;
   --color-white: #ffffff;

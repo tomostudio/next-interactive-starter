@@ -6,9 +6,9 @@ export default function NotFound() {
     <Layout withoutFooter mainClassName="min-h-screen justify-center">
       <div className="flex min-h-screen flex-col items-start justify-center gap-4">
         <span className="text-6xl">404</span>
-        <p>Halaman tidak ditemukan.</p>
+        <p>Page not found.</p>
         <Link href="/" className="underline underline-offset-2">
-          Kembali ke beranda
+          Back to home
         </Link>
       </div>
     </Layout>

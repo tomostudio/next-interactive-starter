@@ -1,25 +1,23 @@
 "use client"
 
-import { useLenis } from "lenis/react"
 import { AnimatePresence, motion } from "motion/react"
 import { usePathname } from "next/navigation"
 import type { ReactNode } from "react"
-import { ScrollTrigger } from "@/utils/gsap"
 import FrozenRoute from "./frozen-route"
+
+/** Fired after the old page has exited and scroll is reset (optional listeners, e.g. smooth-scroll). */
+export const PAGE_TRANSITION_EVENT = "page-transition-complete"
 
 /**
  * TEMPORARY workaround (see frozen-route): keys the page by pathname so the
- * old page plays its exit before the new one mounts, then resets scroll
- * (through Lenis when smooth scroll is on) and re-measures ScrollTriggers.
+ * old page plays its exit before the new one mounts, then resets scroll.
  */
 const PageAnimatePresence = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname()
-  const lenis = useLenis()
 
   const onExitComplete = () => {
-    if (lenis) lenis.scrollTo(0, { immediate: true, force: true })
-    else window.scrollTo(0, 0)
-    ScrollTrigger.refresh()
+    window.scrollTo(0, 0)
+    window.dispatchEvent(new Event(PAGE_TRANSITION_EVENT))
   }
 
   return (
