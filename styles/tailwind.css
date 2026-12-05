@@ -1,27 +1,20 @@
 @import "tailwindcss";
 
+/* Design token project (warna, font, breakpoint). Tailwind v4: tidak ada tailwind.config.js. */
 @theme {
-  --font-sans: Arial, sans-serif;
-  --font-mono: "Lucida Console", Courier, monospace;
+  --color-black: #111111;
+  --color-white: #ffffff;
 
-  --spacing-screen-half: 50vh;
-
-  --color-black: #000;
-  --color-white: #fff;
-  --color-example-color: #d18d67;
-  --color-example-color-light: #ffb288;
-  --color-example-color-dark: #ce8860;
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
 }
 
-:root {
-  --transition-property-background: background;
-}
+@layer base {
+  body {
+    @apply bg-white font-sans text-black antialiased;
+  }
 
-@utility transition-background {
-  transition-property: var(--transition-property-background);
-}
-
-/* Simple defaults */
-body {
-  @apply font-sans antialiased text-black bg-white;
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
 }

@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - name: Lint & format (Biome)
+        run: yarn biome ci .
+      - name: Sanity types are up to date
+        run: yarn sanity typegen generate && git diff --exit-code sanity.types.ts
+      - name: Typecheck
+        run: yarn typecheck

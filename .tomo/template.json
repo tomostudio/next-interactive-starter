@@ -1,0 +1,20 @@
+{
+  "_comment": "Dibaca bot AI Agency Assistant saat membuat repo project baru: placeholder di file-file ini diganti nama project, lalu folder .tomo dihapus.",
+  "placeholders": {
+    "Project Name": "title",
+    "project-name": "slug"
+  },
+  "files": [
+    "CLAUDE.md",
+    "README.md",
+    "app/(home)/index.tsx",
+    "components/organisms/header.tsx",
+    "package.json",
+    "public/manifest.json",
+    "sanity.config.tsx",
+    "sanity/components/studio-logo.tsx",
+    "sanity/schemas/settings/generalSettings.ts",
+    "sanity/schemas/shared/fields.ts",
+    "utils/fetchMetadata/constants.ts"
+  ]
+}

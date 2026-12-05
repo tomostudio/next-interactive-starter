@@ -1,29 +1,11 @@
-// @ts-nocheck
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://next-interactive-starter.vercel.app"
+import type { MetadataRoute } from "next"
+import { NO_CRAWL, SITE_BASE_URL } from "@/utils/siteUrl"
 
-const isPreviewNoCrawl =
-  process.env.NEXT_PUBLIC_PREVIEW_NO_CRAWL === "true" ||
-  process.env.PREVIEW_NO_CRAWL === "true"
-
-export default function robots() {
+export default function robots(): MetadataRoute.Robots {
   return {
-    rules: isPreviewNoCrawl
-      ? [
-          {
-            userAgent: "*",
-            disallow: "/",
-          },
-        ]
-      : [
-          {
-            userAgent: "*",
-            allow: "/",
-            disallow: ["/admin", "/admin/*"],
-          },
-        ],
-    sitemap: `${siteUrl}/sitemap.xml`,
-    host: siteUrl,
+    rules: NO_CRAWL
+      ? { userAgent: "*", disallow: "/" }
+      : { userAgent: "*", allow: "/", disallow: "/admin" },
+    sitemap: `${SITE_BASE_URL}/sitemap.xml`,
   }
 }

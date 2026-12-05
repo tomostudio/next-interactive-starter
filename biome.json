@@ -1,37 +1,26 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.4.14/schema.json",
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
   "files": {
+    "ignoreUnknown": true,
     "includes": [
       "**",
-      "!**/node_modules",
-      "!**/dist",
-      "!**/.next",
-      "!**/.turbo",
-      "!**/coverage",
-      "!**/.DS_Store"
+      "!!**/public",
+      "!**/next-env.d.ts",
+      "!**/sanity.types.ts",
+      "!**/sanity/schema.json",
+      "!**/.agents",
+      "!**/scripts/start-session.mjs"
     ]
   },
   "formatter": {
     "enabled": true,
     "indentStyle": "space",
     "indentWidth": 2
-  },
-  "linter": {
-    "enabled": true,
-    "rules": {
-      "recommended": true,
-      "suspicious": {
-        "noExplicitAny": "error",
-        "noConsole": "error"
-      },
-      "style": {
-        "useConst": "error"
-      },
-      "correctness": {
-        "noUnusedVariables": "error",
-        "noUnusedImports": "error"
-      }
-    }
   },
   "javascript": {
     "formatter": {
@@ -42,6 +31,42 @@
   "css": {
     "parser": {
       "tailwindDirectives": true
+    }
+  },
+  "tailwind": {
+    "stylesheet": "./styles/tailwind.css",
+    "mergeFunctions": ["cn"]
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "suspicious": {
+        "noExplicitAny": "error",
+        "noConsole": "error"
+      },
+      "style": {
+        "useConst": "error"
+      },
+      "correctness": {
+        "noUnusedVariables": "error",
+        "noUnusedImports": "error"
+      },
+      "nursery": {
+        "useTailwindSortedClasses": {
+          "level": "warn",
+          "fix": "safe"
+        },
+        "noTailwindLegacyUtilities": "error"
+      }
+    }
+  },
+  "assist": {
+    "enabled": true,
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
     }
   }
 }

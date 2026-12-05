@@ -1,22 +1,12 @@
-// @ts-nocheck
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://next-interactive-starter.vercel.app"
+import type { MetadataRoute } from "next"
+import { SITE_BASE_URL } from "@/utils/siteUrl"
 
-const routes = [
-  "/",
-  "/alt/lenis-with-gsap",
-  "/alt/loco-no-smooth",
-  "/alt/new-loco-trigger",
-  "/alt/new-trigger",
-  "/alt/new-trigger-apply",
-  "/alt/no-loco",
-  "/alt/only-loco",
-]
+/** Tambahkan route baru (dan halaman dinamis dari Sanity) di sini. */
+const ROUTES = ["/"]
 
-export default function sitemap() {
-  return routes.map((route) => ({
-    url: new URL(route, siteUrl).toString(),
+export default function sitemap(): MetadataRoute.Sitemap {
+  return ROUTES.map((path) => ({
+    url: `${SITE_BASE_URL}${path}`,
     lastModified: new Date(),
   }))
 }

@@ -1,100 +1,87 @@
-# Next Interactive Starter
+# Project Name
 
-Demo: [https://starter.tomostudio.id/](https://starter.tomostudio.id/)
-A [Next.js](https://nextjs.org/) boilerplate with App Router, [TailwindCSS](https://tailwindcss.com/), [Framer Motion](https://www.framer.com/motion/), [Locomotive Scroll](https://locomotivemtl.github.io/locomotive-scroll/), [Sanity CMS](https://sanity.io), and [GSAP Scroll Trigger](https://github.com/greensock/GSAP).
-A Fork from [Samuel Goddard Next Boilerplate](https://github.com/samuelgoddard/next-tailwind-motion.git).
+Website **Project Name** — dibangun oleh [TOMO Studio](https://tomostudio.id) dengan TOMO stack:
+Next.js App Router + Sanity + Tailwind CSS v4 + Biome, dengan lapisan interaksi GSAP + Lenis + Motion + Sass
+(template: `tomostudio/next-interactive-starter`).
 
-## ✨ Features
-- [Next 16 App Router](https://nextjs.org/)
-- [Tailwind 4](https://tailwindcss.com/)
-- Tailwind v4 CSS-first setup (`@import "tailwindcss";`, no `tailwind.config.js` required)
-- [SASS](https://sass-lang.com/) for global/custom styles
-- [Sanity CMS](https://sanity.io)
-- [Framer Motion](https://www.framer.com/motion/) (With [LazyMotion](https://www.framer.com/api/motion/lazy-motion/) setup for smaller bundle sizes)
-- SEO preconfigured with Next.js Metadata API (`app/layout.jsx`) + route-level canonical URLs
-- Dynamic `robots.txt` via App Router route handler:
-  - Preview mode (`NEXT_PUBLIC_PREVIEW_NO_CRAWL=true`) => `noindex, nofollow`
-  - Production mode => crawlable + `/admin` blocked
-- Dynamic `sitemap.xml` via App Router route handler (homepage + all `/alt/*` routes)
-- [Module Aliasing](https://nextjs.org/docs/advanced-features/module-path-aliases) preconfigured with `jsconfig.json`
-- [Locomotive Scroll](https://locomotivemtl.github.io/locomotive-scroll/) preconfigured for smooth, lerp based page scrolling
-- [GSAP Scroll Trigger](https://github.com/greensock/GSAP) preconfigured for custom scroll animation.
+## Mulai
 
-## 🚀 Quick start
-
-1.  **Clone the repo**
-
-    ```sh
-    git clone https://github.com/tomostudio/next-interactive-starter.git
-    ```
-
-2.  **Start developing**
-
-    Navigate into your new site’s directory and install the local dependencies first, then run the dev command.
-
-    ```sh
-    cd next-interactive-starter/
-
-    nvm use
-    yarn
-    yarn run dev
-    ```
-
-3.  **Open the source code and start editing!**
-
-    Your site will run at `http://localhost:3000`
-
-## ⚙️ Environment
-
-Create `.env.local` as needed:
-
-```sh
-NEXT_PUBLIC_SITE_URL=https://your-domain.com
-NEXT_PUBLIC_PREVIEW_NO_CRAWL=false
-
-NEXT_PUBLIC_SANITY_PROJECT_ID=...
-NEXT_PUBLIC_SANITY_DATASET=...
-NEXT_PUBLIC_SANITY_API_VERSION=2023-11-06
+```bash
+nvm use
+yarn install
+cp .env.example .env.local   # isi Sanity project ID, dataset, token
+yarn dev
 ```
 
-- Set `NEXT_PUBLIC_PREVIEW_NO_CRAWL=true` for preview environments to output `noindex, nofollow`.
-- Set it back to `false` (or unset) for production so metadata remains crawlable.
-- Set `NEXT_PUBLIC_SITE_URL` to your public domain so canonical URL, OpenGraph URL, `robots.txt`, and `sitemap.xml` are correct.
+- Website: http://localhost:3000
+- Sanity Studio: http://localhost:3000/admin
 
-## 🗄 Directory Structure
+## Checklist project baru
+
+- [ ] Buat project Sanity (`npx sanity init --env`, atau via sanity.io/manage), lalu isi `.env.local`
+- [ ] Tambahkan `http://localhost:3000` dan domain production ke CORS origins Sanity (with credentials)
+- [ ] Isi **Settings → General** dan **Settings → Footer** di Studio
+- [ ] Ganti ikon di `public/` (favicon, apple-icon, android-icon, ms-icon) dengan logo project
+- [ ] Daftarkan font di `styles/_fonts.scss` dan token desain di `styles/tailwind.css`
+- [ ] Set webhook Sanity → `https://<domain>/api/revalidate?secret=<SANITY_REVALIDATE_SECRET>` (trigger Create/Update/Delete, **projection `{_type}`** supaya hanya halaman terkait yang diperbarui)
+- [ ] Isi `SANITY_API_READ_TOKEN` (token **Viewer**, server-only) di `.env.local` & environment deploy — dipakai Visual Editing (tab **Presentation** di Studio)
+- [ ] Tambahkan route halaman baru ke `presentationTool` (`sanity.config.tsx`), `app/sitemap.ts`, dan `e2e/smoke.spec.ts`
+- [ ] Set `NEXT_PUBLIC_SITE_URL` di environment deploy
+- [ ] Hapus `app/examples/` (contoh animasi) setelah pola yang dibutuhkan disalin
+
+## Scripts
+
+| Script                      | Fungsi                                                                                                                                                                 |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `yarn dev`                  | Development server                                                                                                                                                     |
+| `yarn build` / `yarn start` | Build & jalankan production                                                                                                                                            |
+| `yarn lint`                 | `biome check .` (format + lint + import sorting)                                                                                                                       |
+| `yarn check:write`          | Perbaiki otomatis temuan Biome                                                                                                                                         |
+| `yarn typecheck`            | `tsc --noEmit`                                                                                                                                                         |
+| `yarn typegen`              | Schema + query GROQ → tipe di `sanity.types.ts` (jalankan setelah mengubah schema/query)                                                                               |
+| `yarn test:e2e`             | Playwright + axe: halaman terbuka, tanpa error konsol & masalah a11y serius (`E2E_BASE_URL=…`, default localhost:3000; pertama kali `npx playwright install chromium`) |
+
+Pre-commit (husky + lint-staged) menjalankan `biome check --write` pada file yang di-stage.
+CI (`.github/workflows/ci.yml`) di setiap push/PR: `biome ci`, cek `sanity.types.ts` sudah terbaru, `typecheck`.
+
+## Fitur bawaan
+
+- **React Compiler** (`reactCompiler: true`) — memoisasi otomatis, tanpa `useMemo`/`useCallback` manual.
+- **Sanity TypeGen** — query ditulis dengan `defineQuery`, tipe hasilnya (`<NAMA_QUERY>_RESULT`) diimpor dari `@/sanity.types`.
+- **Visual Editing** — tab Presentation di `/admin`: draft tampil di situs + klik teks untuk edit. Pengunjung biasa tetap hanya melihat konten published.
+- **Revalidasi per tag** — setiap query diberi tag `_type`-nya; webhook hanya memperbarui halaman yang memakai dokumen yang berubah (ISR `revalidate` tetap jadi cadangan).
+- **`/llms.txt`** — ringkasan situs untuk AI assistant (disembunyikan di preview, seperti robots.txt).
+
+## Interaksi
+
+| Paket                      | Dipakai untuk                                                                                                               | Letak                                                                    |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| **Lenis**                  | Smooth scroll di seluruh halaman (native scroll, sticky & anchor tetap jalan); mati otomatis untuk _prefers-reduced-motion_ | `components/organisms/smooth-scroll.tsx` (dipasang di `app/wrapper.tsx`) |
+| **GSAP + ScrollTrigger**   | Animasi berbasis scroll (reveal, scrub, pin, parallax); satu loop dengan Lenis lewat `gsap.ticker`                          | import dari `@/utils/gsap`, pakai hook `useGSAP`                         |
+| **Motion** (Framer Motion) | Transisi halaman (`AnimatePresence`), reveal sederhana (`whileInView`), gesture                                             | `motion/react`, `LazyMotion` + `m`                                       |
+| **Sass**                   | Style global/khusus (`styles/*.scss`) di samping Tailwind                                                                   | `styles/main.scss`                                                       |
+
+Contoh lengkap (reveal GSAP, parallax scrub, whileInView): `/examples/scroll` — `app/examples/scroll/index.tsx`.
+
+## Struktur
+
+Mengikuti standar TOMO stack — lihat `CLAUDE.md`.
+
 ```
-|-- app
-    |-- home/components/* *// route-local atomic components for homepage*
-    |-- alt/<slug>/components/templates/* *// route-local components per alt page*
-    |-- admin/[[...index]]/components/templates/* *// route-local studio template*
-    |-- layout.jsx *// global layout + metadata config*
-    |-- page.jsx *// homepage route wrapper*
-    |-- robots.js *// dynamic robots.txt output*
-    |-- sitemap.js *// dynamic sitemap.xml output*
-|-- components
-    |-- atoms/container.jsx
-    |-- molecules/
-    |-- organisms/header.jsx
-    |-- organisms/footer.jsx
-    |-- organisms/scrolltrigger.jsx
-    |-- templates/layout.jsx
-|-- helpers
-    |-- preset/transitions.jsx
-    |-- function/globalscroll.jsx
-|-- context
-    |-- state.jsx
-|-- public *// Next public assets*
-|-- styles
-    |-- tailwind.css
-    |-- main.scss
-    |-- _locomotive.scss
-    |-- _fonts.scss
-    |-- _utils.scss
-|-- .gitignore
-|-- .nvmrc
-|-- jsconfig.json *// module aliasing*
-|-- postcss.config.js
-|-- next.config.js
-|-- package.json
-|-- README.md
+app/
+├── layout.tsx            # RootLayout: head, ikon, JSON-LD, <TOMOStudioHead/>, <Wrapper>
+├── wrapper.tsx           # Client shell: Header + ContextWrapper + PageAnimatePresence
+├── (home)/               # page.tsx (data + metadata + revalidate) · index.tsx (UI) · queries.ts · types.ts
+├── admin/[[...index]]/   # Sanity Studio
+├── api/revalidate/       # Webhook Sanity → revalidasi per tag
+├── api/draft-mode/       # enable (Presentation tool) · disable
+├── llms.txt/             # /llms.txt
+├── examples/scroll/      # contoh GSAP + Lenis + Motion (hapus di project klien)
+├── robots.ts · sitemap.ts · not-found.tsx · error.tsx
+components/               # atoms / molecules / organisms (HOC) / templates
+context/ hooks/ types/ utils/ styles/
+sanity/                   # env · lib · schemas (pages, list, settings, block, shared) · deskStructure · schema.json (hasil typegen)
+sanity.types.ts           # hasil `yarn typegen` — jangan diedit manual
+e2e/ · playwright.config.ts
+.github/workflows/ci.yml
 ```
