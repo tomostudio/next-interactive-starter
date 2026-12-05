@@ -27,6 +27,8 @@ yarn dev
 - [ ] Set `SANITY_API_READ_TOKEN` (a **Viewer** token, server-only) in `.env.local` and the deploy environment — used by Visual Editing (the **Presentation** tab in the Studio)
 - [ ] Add every new page route to `presentationTool` (`sanity.config.tsx`), `app/sitemap.ts` and `e2e/smoke.spec.ts`
 - [ ] Set `NEXT_PUBLIC_SITE_URL` in the deploy environment
+- [ ] Optional: set `NEXT_PUBLIC_GA_ID` (Google Analytics 4) — no analytics script loads while it's empty or on previews
+- [ ] Embedding a third-party script, iframe, font or API (Meta Pixel, Hotjar, maps…)? Add its host to `CSP` in `next.config.ts`
 - [ ] Delete `app/examples/` (animation examples) once you have copied the patterns you need
 - [ ] Not using smooth scroll / GSAP? Remove them — see [Interactions (optional)](#interactions-optional)
 
@@ -52,6 +54,15 @@ CI (`.github/workflows/ci.yml`) runs on every push/PR: `biome ci`, a check that 
 - **Visual Editing** — the Presentation tab in `/admin` shows drafts on the site with click-to-edit. Regular visitors only ever see published content.
 - **Tag-based revalidation** — every query is tagged by its `_type`; the webhook refreshes only the pages that use the changed document (ISR `revalidate` stays as a safety net).
 - **`/llms.txt`** — a plain summary of the site for AI assistants (hidden on previews, like robots.txt).
+- **`SanityImage`** (`components/atoms/sanity-image.tsx`) — the only way to render CMS images: blur placeholder from Sanity's LQIP, no layout shift (size from the asset metadata minus the editor's crop), the editor's hotspot kept in view, resizing on Sanity's CDN, required `sizes`, `preload` for the LCP image. Query images as `image { ..., asset-> { _id, url, metadata { lqip, dimensions } } }`.
+- **`Link`** (`components/atoms/link.tsx`) — external URLs open in a new tab with `rel="noopener noreferrer"`, `mailto:`/`tel:` stay plain, internal links get `aria-current="page"` when active.
+- **Security headers** — Content-Security-Policy (site only, not the Studio), HSTS, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, no `X-Powered-By` (`next.config.ts`).
+- **Accessibility** — "Skip to content" link (first Tab), `<main id="main">`, visible `:focus-visible` outlines.
+- **`typedRoutes`** — internal `href`s are type-checked against the app's routes (`yarn typecheck` runs `next typegen` first).
+- **Error pages** — `app/error.tsx` (a page fails) and `app/global-error.tsx` (the root layout fails).
+- **Web app manifest** — `app/manifest.ts`, named after General Settings → Website Title.
+- **Google Analytics 4** (optional) — `@next/third-parties`, only when `NEXT_PUBLIC_GA_ID` is set, never on previews or in draft mode.
+- **Media library in the Studio** — `sanity-plugin-media`: browse, tag, search and replace assets.
 
 ## Interactions (optional)
 
@@ -88,6 +99,7 @@ app/
 ├── api/revalidate/       # Sanity webhook → tag-based revalidation
 ├── api/draft-mode/       # enable (Presentation tool) · disable
 ├── llms.txt/             # /llms.txt
+├── manifest.ts · global-error.tsx
 ├── examples/scroll/      # GSAP + Lenis + Motion examples (delete in client projects)
 ├── robots.ts · sitemap.ts · not-found.tsx · error.tsx
 components/               # atoms / molecules / organisms (HOC) / templates

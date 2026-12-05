@@ -1,5 +1,5 @@
 import { PortableText } from "@portabletext/react"
-import Image from "next/image"
+import SanityImage from "@/components/atoms/sanity-image"
 import Layout from "@/components/templates/layout"
 import type { FooterData } from "@/types"
 import type { HomeData } from "./types"
@@ -10,9 +10,6 @@ interface HomePageProps {
 }
 
 const HomePage = ({ footerAPI, homeAPI }: HomePageProps) => {
-  const image = homeAPI?.image?.asset
-  const { width, height } = image?.metadata?.dimensions ?? {}
-
   return (
     <Layout footerData={footerAPI} mainClassName="pt-16">
       <section className="flex min-h-[70vh] flex-col justify-center gap-6 py-20">
@@ -24,16 +21,12 @@ const HomePage = ({ footerAPI, homeAPI }: HomePageProps) => {
             <PortableText value={homeAPI.description} />
           </div>
         )}
-        {image?.url && width && height && (
-          <Image
-            src={image.url}
-            alt={homeAPI?.image?.alt || ""}
-            width={width}
-            height={height}
-            sizes="(min-width: 1440px) 1400px, 100vw"
-            className="h-auto w-full"
-          />
-        )}
+        <SanityImage
+          image={homeAPI?.image}
+          sizes="(min-width: 1440px) 1400px, 100vw"
+          preload
+          className="h-auto w-full"
+        />
       </section>
     </Layout>
   )

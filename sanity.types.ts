@@ -135,6 +135,76 @@ export type Home = {
   };
 };
 
+export type SanityReleaseMetadata = {
+  _type: "sanity.releaseMetadata";
+  title?: string;
+  description?: string;
+  releaseType: "asap" | "scheduled" | "undecided";
+  intendedPublishAt?: string;
+  cardinality?: "many" | "one";
+};
+
+export type SystemRelease = {
+  _id: string;
+  _type: "system.release";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  state?:
+    | "active"
+    | "archiving"
+    | "unarchiving"
+    | "archived"
+    | "published"
+    | "publishing"
+    | "scheduled"
+    | "scheduling";
+  error?: {
+    message?: string;
+  };
+  publishAt?: string;
+  publishedAt?: string;
+  metadata?: SanityReleaseMetadata;
+  finalDocumentStates?: Array<{
+    id?: string;
+    _key: string;
+  }>;
+  userId?: string;
+};
+
+export type MediaFolderReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "media.folder";
+};
+
+export type MediaFolder = {
+  _id: string;
+  _type: "media.folder";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  parent?: MediaFolderReference;
+};
+
+export type MediaTag = {
+  _id: string;
+  _type: "media.tag";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: Slug;
+};
+
+export type Slug = {
+  _type: "slug";
+  current: string;
+  source?: string;
+};
+
 export type SanityImagePaletteSwatch = {
   _type: "sanity.imagePaletteSwatch";
   background?: string;
@@ -232,12 +302,6 @@ export type Geopoint = {
   alt?: number;
 };
 
-export type Slug = {
-  _type: "slug";
-  current: string;
-  source?: string;
-};
-
 export type AllSanitySchemaTypes =
   | BlockContent
   | SanityImageAssetReference
@@ -246,6 +310,12 @@ export type AllSanitySchemaTypes =
   | SanityImageHotspot
   | Footer
   | Home
+  | SanityReleaseMetadata
+  | SystemRelease
+  | MediaFolderReference
+  | MediaFolder
+  | MediaTag
+  | Slug
   | SanityImagePaletteSwatch
   | SanityImagePalette
   | SanityImageDimensions
@@ -253,19 +323,20 @@ export type AllSanitySchemaTypes =
   | SanityFileAsset
   | SanityAssetSourceData
   | SanityImageAsset
-  | Geopoint
-  | Slug;
+  | Geopoint;
 
 // Source: app/(home)/queries.ts
 // Variable: HOME_PAGE_QUERY
-// Query: *[_type == "home"][0] {    title,    description,    image { ..., asset-> { url, metadata { dimensions } } }  }
+// Query: *[_type == "home"][0] {    title,    description,    image { ..., asset-> { _id, url, metadata { lqip, dimensions } } }  }
 export type HOME_PAGE_QUERY_RESULT = {
   title: string;
   description: BlockContent | null;
   image: {
     asset: {
+      _id: string;
       url: string;
       metadata: {
+        lqip: string | null;
         dimensions: SanityImageDimensions | null;
       } | null;
     } | null;
@@ -359,7 +430,7 @@ export type FOOTER_QUERY_RESULT = {
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '\n  *[_type == "home"][0] {\n    title,\n    description,\n    image { ..., asset-> { url, metadata { dimensions } } }\n  }\n': HOME_PAGE_QUERY_RESULT;
+    '\n  *[_type == "home"][0] {\n    title,\n    description,\n    image { ..., asset-> { _id, url, metadata { lqip, dimensions } } }\n  }\n': HOME_PAGE_QUERY_RESULT;
     '*[_type == "home"][0] { seo }': HOME_METADATA_QUERY_RESULT;
     '*[_type == "generalSettings"][0] { webTitle, seo }': METADATA_SETTINGS_QUERY_RESULT;
     '*[_type == "generalSettings"][0]': SETTINGS_QUERY_RESULT;

@@ -1,8 +1,10 @@
+import { GoogleAnalytics } from "@next/third-parties/google"
 import type { Metadata, Viewport } from "next"
 import { draftMode } from "next/headers"
 import type { ReactNode } from "react"
 import TOMOStudioHead from "@/components/atoms/tomo-head"
 import VisualEditing from "@/components/atoms/visual-editing"
+import { GA_ID } from "@/utils/analytics"
 import { DEFAULT_TITLE } from "@/utils/fetchMetadata/constants"
 import fetchPageData from "@/utils/fetchPageData"
 import { NO_CRAWL, SITE_BASE_URL } from "@/utils/siteUrl"
@@ -70,7 +72,6 @@ export default async function RootLayout({
             href={href}
           />
         ))}
-        <link rel="manifest" href="/manifest.json" />
         <TOMOStudioHead />
         <script
           type="application/ld+json"
@@ -83,6 +84,7 @@ export default async function RootLayout({
       <body>
         <Wrapper settingAPI={settingAPI}>{children}</Wrapper>
         {isDraftMode && <VisualEditing />}
+        {GA_ID && !NO_CRAWL && !isDraftMode && <GoogleAnalytics gaId={GA_ID} />}
       </body>
     </html>
   )

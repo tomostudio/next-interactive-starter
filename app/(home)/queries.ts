@@ -4,7 +4,7 @@ export const HOME_PAGE_QUERY = defineQuery(`
   *[_type == "home"][0] {
     title,
     description,
-    image { ..., asset-> { url, metadata { dimensions } } }
+    image { ..., asset-> { _id, url, metadata { lqip, dimensions } } }
   }
 `)
 

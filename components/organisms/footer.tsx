@@ -1,5 +1,6 @@
 import { PortableText } from "@portabletext/react"
 import Container from "@/components/atoms/container"
+import Link from "@/components/atoms/link"
 import type { FooterData } from "@/types"
 
 interface FooterProps {
@@ -17,17 +18,16 @@ const Footer = ({ footerData }: FooterProps) => {
         )}
         <div className="flex flex-col gap-2">
           {footerData?.email && (
-            <a href={`mailto:${footerData.email}`}>{footerData.email}</a>
+            <Link href={`mailto:${footerData.email}`}>{footerData.email}</Link>
           )}
           {footerData?.socials?.map((social) => (
-            <a
+            <Link
               key={social._key ?? social.link}
-              href={social.link}
-              target="_blank"
-              rel="noreferrer"
+              href={social.link ?? "#"}
+              newTab
             >
               {social.name}
-            </a>
+            </Link>
           ))}
         </div>
       </Container>

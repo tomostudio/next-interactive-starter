@@ -10,7 +10,6 @@
     "app/(home)/index.tsx",
     "components/organisms/header.tsx",
     "package.json",
-    "public/manifest.json",
     "sanity.config.tsx",
     "sanity/components/studio-logo.tsx",
     "sanity/schemas/settings/generalSettings.ts",

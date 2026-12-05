@@ -1,7 +1,7 @@
 "use client"
 
-import Link from "next/link"
 import Container from "@/components/atoms/container"
+import Link from "@/components/atoms/link"
 import type { SettingData } from "@/types"
 
 interface HeaderProps {

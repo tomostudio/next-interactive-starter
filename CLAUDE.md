@@ -11,6 +11,10 @@ them and what is specific to this project.
 - Draft mode embeds invisible markers (stega) in CMS strings. Strings used for LOGIC (class names, URLs, comparisons, keys) must go through `stegaClean(...)` from `next-sanity`; metadata already uses `stega: false`.
 - New page or document type → add it to `presentationTool` (`sanity.config.tsx`: `mainDocuments` + `locations`), `app/sitemap.ts`, and `PAGES` in `e2e/smoke.spec.ts`.
 - The React Compiler is on — don't add `useMemo`/`useCallback`/`memo` just for performance.
+- CMS images ALWAYS render through `SanityImage` (`@/components/atoms/sanity-image`) with a real `sizes` value and `preload` on the LCP image — never `next/image` or `<img>` directly for Sanity assets. Query them as `image { ..., asset-> { _id, url, metadata { lqip, dimensions } } }` so the blur placeholder and size are known.
+- Links go through `Link` (`@/components/atoms/link`), which handles external/new-tab, `mailto:`/`tel:` and `aria-current`.
+- Security headers live in `next.config.ts`. When the project embeds a third-party script, iframe, font or API, add its host to the right `CSP` directive — a blocked request shows as a CSP error in the console.
+- Keep `<main id="main">` (Layout) — the "Skip to content" link targets it.
 - Interactions (GSAP, Lenis, Motion, Sass) are a studio PREFERENCE, not a requirement — use only what the project needs, and remove the rest as described under "Interactions (optional)" in the README. When used: always import GSAP / ScrollTrigger / useGSAP from `@/utils/gsap` (plugins are registered there) and run them inside `useGSAP(() => …, { scope })` so they are cleaned up on navigation; wrap animations in `gsap.matchMedia("(prefers-reduced-motion: no-preference)")`. Smooth scroll is the global Lenis instance (`components/organisms/smooth-scroll.tsx`) — never create another Lenis/Locomotive instance; use `useLenis()` from `lenis/react` for scrollTo and events. Motion: `LazyMotion` + `m` for simple reveals. Examples: `app/examples/scroll/`.
 
 ## Deviations from the TOMO stack
