@@ -5,7 +5,7 @@ export const DEFAULT_ALT = "Project Name"
 export const SEO_DESCRIPTION =
   "Search Engine Optimization allows to improve the ranking in search results."
 export const SEO_TEXT_DESCRIPTION =
-  "Enter up to 400 characters to describe this website. This description is what will be displayed on search engines or when this page is being shared (e.g. Google or WhatsApp)."
+  "Describe this page in 50–160 characters (Google cuts longer ones off). It is shown on search engines and when the page is shared (e.g. Google or WhatsApp)."
 export const SEO_KEYWORDS_DESCRIPTION =
   "Enter some keywords to describe this website (separated by commas)"
 export const SEO_IMAGE_DESCRIPTION =
@@ -56,9 +56,18 @@ export const createSeoField = ({
       defineField({
         name: "seo_description",
         description: SEO_TEXT_DESCRIPTION,
-        type: "string",
+        type: "text",
+        rows: 3,
         title: "Description",
-        validation: required ? (Rule) => Rule.required() : undefined,
+        validation: (Rule) => [
+          ...(required ? [Rule.required()] : []),
+          Rule.max(160).warning(
+            "Longer than 160 characters — Google will cut it off in search results.",
+          ),
+          Rule.min(50).warning(
+            "Shorter than 50 characters — a fuller description usually ranks and reads better.",
+          ),
+        ],
       }),
       defineField({
         name: "seo_keywords",

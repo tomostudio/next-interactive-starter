@@ -14,6 +14,8 @@ them and what is specific to this project.
 - CMS images ALWAYS render through `SanityImage` (`@/components/atoms/sanity-image`) with a real `sizes` value and `preload` on the LCP image — never `next/image` or `<img>` directly for Sanity assets. Query them as `image { ..., asset-> { _id, url, metadata { lqip, dimensions } } }` so the blur placeholder and size are known.
 - Links go through `Link` (`@/components/atoms/link`), which handles external/new-tab, `mailto:`/`tel:` and `aria-current`.
 - Security headers live in `next.config.ts`. When the project embeds a third-party script, iframe, font or API, add its host to the right `CSP` directive — a blocked request shows as a CSP error in the console.
+- New singleton (page/settings document) → add its type to BOTH `hiddenDocumentTypes` and `singletonTypes` in `sanity/deskStructure/constants.ts`, and mount it with `S.document().schemaType(x).documentId(x)`.
+- Server errors are reported from `instrumentation.ts`; never put secrets in error messages or route query strings anyway.
 - Keep `<main id="main">` (Layout) — the "Skip to content" link targets it.
 - Rich text ALWAYS renders through `RichText` (`@/components/molecules/rich-text`), never `PortableText` directly — it turns the link/email/phone annotations into links and images into `SanityImage`. New annotations or block types get a renderer there.
 - Fonts: `.woff2` files in `styles/fonts/`, registered with `next/font/local` in `styles/fonts.ts` (`fontVariables` is set on <html>), mapped in `styles/tailwind.css` with a var() fallback. No `@font-face` in SCSS.

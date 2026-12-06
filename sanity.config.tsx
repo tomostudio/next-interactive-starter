@@ -14,6 +14,7 @@ import { structureTool } from "sanity/structure"
 import { media } from "sanity-plugin-media"
 import { StudioLogo } from "./sanity/components/studio-logo"
 import deskStructure from "./sanity/deskStructure"
+import { singletonTypes } from "./sanity/deskStructure/constants"
 import { apiVersion, dataset, projectId } from "./sanity/env"
 import { schemaTypes } from "./sanity/schemas"
 
@@ -46,5 +47,20 @@ export default defineConfig({
   ],
   schema: {
     types: schemaTypes,
+    // No "create new" for singletons (the global + menu and references).
+    templates: (templates) =>
+      templates.filter(({ schemaType }) => !singletonTypes.has(schemaType)),
+  },
+  document: {
+    // Singletons: no duplicate / delete / unpublish — a second Home or a
+    // deleted Settings document breaks the site.
+    actions: (input, context) =>
+      singletonTypes.has(context.schemaType)
+        ? input.filter(
+            ({ action }) =>
+              action &&
+              ["publish", "discardChanges", "restore"].includes(action),
+          )
+        : input,
   },
 })
