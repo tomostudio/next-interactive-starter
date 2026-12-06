@@ -25,6 +25,7 @@ yarn dev
 - [ ] Add the project fonts (.woff2) to `styles/fonts/` and register them with `next/font/local` in `styles/fonts.ts`; map them to font families and design tokens in `styles/tailwind.css`
 - [ ] Add a Sanity webhook → `https://<domain>/api/revalidate?secret=<SANITY_REVALIDATE_SECRET>` (trigger Create/Update/Delete, **projection `{_type}`** so only the affected pages are refreshed)
 - [ ] Set `SANITY_API_READ_TOKEN` (a **Viewer** token, server-only) in `.env.local` and the deploy environment — used by Visual Editing (the **Presentation** tab in the Studio)
+- [ ] AWS Amplify: keep cookies in the cache key (App settings → Cache → "Amplify managed", API `cacheConfig.type = AMPLIFY_MANAGED`). With "no cookies" the CDN ignores the draft-mode cookie, so the Presentation preview keeps showing the cached published page
 - [ ] Add every new page route to `presentationTool` (`sanity.config.tsx`), `app/sitemap.ts` (`STATIC_ROUTES`, or `ROUTES_BY_TYPE` for detail pages) and `e2e/smoke.spec.ts`; add `<JsonLd />` (breadcrumb / article / product) to detail pages
 - [ ] Set `NEXT_PUBLIC_SITE_URL` in the deploy environment
 - [ ] Optional: set `NEXT_PUBLIC_GA_ID` (Google Analytics 4) — no analytics script loads while it's empty or on previews
