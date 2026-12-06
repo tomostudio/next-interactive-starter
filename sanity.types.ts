@@ -366,6 +366,14 @@ export type HOME_METADATA_QUERY_RESULT = {
   } | null;
 } | null;
 
+// Source: app/sitemap.ts
+// Variable: SITEMAP_QUERY
+// Query: {  "updatedAt": *[_type in ["home", "generalSettings"]] | order(_updatedAt desc)[0]._updatedAt,  "docs": *[_type in $types && defined(slug.current)] { _type, "slug": slug.current, _updatedAt }}
+export type SITEMAP_QUERY_RESULT = {
+  updatedAt: string | null;
+  docs: Array<never>;
+};
+
 // Source: utils/fetchMetadata/constants.ts
 // Variable: METADATA_SETTINGS_QUERY
 // Query: *[_type == "generalSettings"][0] { webTitle, seo }
@@ -432,6 +440,7 @@ declare global {
   interface SanityQueries {
     '\n  *[_type == "home"][0] {\n    title,\n    description,\n    image { ..., asset-> { _id, url, metadata { lqip, dimensions } } }\n  }\n': HOME_PAGE_QUERY_RESULT;
     '*[_type == "home"][0] { seo }': HOME_METADATA_QUERY_RESULT;
+    '{\n  "updatedAt": *[_type in ["home", "generalSettings"]] | order(_updatedAt desc)[0]._updatedAt,\n  "docs": *[_type in $types && defined(slug.current)] { _type, "slug": slug.current, _updatedAt }\n}': SITEMAP_QUERY_RESULT;
     '*[_type == "generalSettings"][0] { webTitle, seo }': METADATA_SETTINGS_QUERY_RESULT;
     '*[_type == "generalSettings"][0]': SETTINGS_QUERY_RESULT;
     '*[_type == "footer"][0]': FOOTER_QUERY_RESULT;

@@ -15,6 +15,9 @@ them and what is specific to this project.
 - Links go through `Link` (`@/components/atoms/link`), which handles external/new-tab, `mailto:`/`tel:` and `aria-current`.
 - Security headers live in `next.config.ts`. When the project embeds a third-party script, iframe, font or API, add its host to the right `CSP` directive — a blocked request shows as a CSP error in the console.
 - Keep `<main id="main">` (Layout) — the "Skip to content" link targets it.
+- Rich text ALWAYS renders through `RichText` (`@/components/molecules/rich-text`), never `PortableText` directly — it turns the link/email/phone annotations into links and images into `SanityImage`. New annotations or block types get a renderer there.
+- Fonts: `.woff2` files in `styles/fonts/`, registered with `next/font/local` in `styles/fonts.ts` (`fontVariables` is set on <html>), mapped in `styles/tailwind.css` with a var() fallback. No `@font-face` in SCSS.
+- Detail pages from Sanity: add their `_type` → URL to `ROUTES_BY_TYPE` in `app/sitemap.ts`, and `<JsonLd data={[breadcrumb(...), article(...) | product(...)]} />` (builders in `@/utils/jsonLd`, values stega-clean).
 - Interactions (GSAP, Lenis, Motion, Sass) are a studio PREFERENCE, not a requirement — use only what the project needs, and remove the rest as described under "Interactions (optional)" in the README. When used: always import GSAP / ScrollTrigger / useGSAP from `@/utils/gsap` (plugins are registered there) and run them inside `useGSAP(() => …, { scope })` so they are cleaned up on navigation; wrap animations in `gsap.matchMedia("(prefers-reduced-motion: no-preference)")`. Smooth scroll is the global Lenis instance (`components/organisms/smooth-scroll.tsx`) — never create another Lenis/Locomotive instance; use `useLenis()` from `lenis/react` for scrollTo and events. Motion: `LazyMotion` + `m` for simple reveals. Examples: `app/examples/scroll/`.
 
 ## Deviations from the TOMO stack

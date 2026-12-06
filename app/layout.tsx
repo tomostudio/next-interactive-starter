@@ -1,12 +1,16 @@
 import { GoogleAnalytics } from "@next/third-parties/google"
 import type { Metadata, Viewport } from "next"
 import { draftMode } from "next/headers"
+import { stegaClean } from "next-sanity"
 import type { ReactNode } from "react"
+import JsonLd from "@/components/atoms/json-ld"
 import TOMOStudioHead from "@/components/atoms/tomo-head"
 import VisualEditing from "@/components/atoms/visual-editing"
+import { fontVariables } from "@/styles/fonts"
 import { GA_ID } from "@/utils/analytics"
 import { DEFAULT_TITLE } from "@/utils/fetchMetadata/constants"
 import fetchPageData from "@/utils/fetchPageData"
+import { organization, website } from "@/utils/jsonLd"
 import { NO_CRAWL, SITE_BASE_URL } from "@/utils/siteUrl"
 import Wrapper from "./wrapper"
 import "lenis/dist/lenis.css"
@@ -42,17 +46,10 @@ export default async function RootLayout({
 }) {
   const { settingAPI } = await fetchPageData()
   const { isEnabled: isDraftMode } = await draftMode()
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: settingAPI?.webTitle || DEFAULT_TITLE,
-    url: SITE_BASE_URL,
-    logo: `${SITE_BASE_URL}/android-icon-192x192.png`,
-  }
+  const siteName = stegaClean(settingAPI?.webTitle) || DEFAULT_TITLE
 
   return (
-    <html lang="en">
+    <html lang="en" className={fontVariables || undefined}>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         {APPLE_ICON_SIZES.map((size) => (
@@ -73,12 +70,14 @@ export default async function RootLayout({
           />
         ))}
         <TOMOStudioHead />
-        <script
-          type="application/ld+json"
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD, `<` escaped below
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-          }}
+        <JsonLd
+          data={[
+            organization({
+              name: siteName,
+              logo: "/android-icon-192x192.png",
+            }),
+            website({ name: siteName }),
+          ]}
         />
       </head>
       <body>

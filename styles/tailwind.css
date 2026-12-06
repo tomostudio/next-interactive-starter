@@ -5,7 +5,9 @@
   --color-black: #111111;
   --color-white: #ffffff;
 
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  /* next/font variables from styles/fonts.ts; the var() fallback keeps the
+     stack valid before a project font is registered. */
+  --font-sans: var(--font-brand-sans, ui-sans-serif), system-ui, sans-serif;
 }
 
 @layer base {

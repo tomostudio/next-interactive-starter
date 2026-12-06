@@ -22,10 +22,10 @@ yarn dev
 - [ ] Add `http://localhost:3000` and the production domain to the Sanity CORS origins (with credentials)
 - [ ] Fill in **Settings → General** and **Settings → Footer** in the Studio
 - [ ] Replace the icons in `public/` (favicon, apple-icon, android-icon, ms-icon) with the project logo
-- [ ] Register fonts in `styles/_fonts.scss` and design tokens in `styles/tailwind.css`
+- [ ] Add the project fonts (.woff2) to `styles/fonts/` and register them with `next/font/local` in `styles/fonts.ts`; map them to font families and design tokens in `styles/tailwind.css`
 - [ ] Add a Sanity webhook → `https://<domain>/api/revalidate?secret=<SANITY_REVALIDATE_SECRET>` (trigger Create/Update/Delete, **projection `{_type}`** so only the affected pages are refreshed)
 - [ ] Set `SANITY_API_READ_TOKEN` (a **Viewer** token, server-only) in `.env.local` and the deploy environment — used by Visual Editing (the **Presentation** tab in the Studio)
-- [ ] Add every new page route to `presentationTool` (`sanity.config.tsx`), `app/sitemap.ts` and `e2e/smoke.spec.ts`
+- [ ] Add every new page route to `presentationTool` (`sanity.config.tsx`), `app/sitemap.ts` (`STATIC_ROUTES`, or `ROUTES_BY_TYPE` for detail pages) and `e2e/smoke.spec.ts`; add `<JsonLd />` (breadcrumb / article / product) to detail pages
 - [ ] Set `NEXT_PUBLIC_SITE_URL` in the deploy environment
 - [ ] Optional: set `NEXT_PUBLIC_GA_ID` (Google Analytics 4) — no analytics script loads while it's empty or on previews
 - [ ] Embedding a third-party script, iframe, font or API (Meta Pixel, Hotjar, maps…)? Add its host to `CSP` in `next.config.ts`
@@ -63,6 +63,11 @@ CI (`.github/workflows/ci.yml`) runs on every push/PR: `biome ci`, a check that 
 - **Web app manifest** — `app/manifest.ts`, named after General Settings → Website Title.
 - **Google Analytics 4** (optional) — `@next/third-parties`, only when `NEXT_PUBLIC_GA_ID` is set, never on previews or in draft mode.
 - **Media library in the Studio** — `sanity-plugin-media`: browse, tag, search and replace assets.
+- **Fonts through `next/font/local`** (`styles/fonts.ts`, files in `styles/fonts/`) — self-hosted, preloaded, with a size-adjusted fallback so text doesn't jump while the font loads.
+- **`RichText`** (`components/molecules/rich-text.tsx`) — the only way to render Sanity rich text: link / email / phone annotations become real links through `Link`, images go through `SanityImage`.
+- **Sitemap from the CMS** — `app/sitemap.ts` lists the fixed routes plus every published document of the types in `ROUTES_BY_TYPE`, with `lastModified` from Sanity.
+- **Structured data** — `<JsonLd />` + builders in `utils/jsonLd` (organization, website, breadcrumb, article, product). The root layout outputs Organization + WebSite.
+- **Dependabot** — one grouped weekly PR for minor/patch updates, majors as separate PRs (`.github/dependabot.yml`).
 
 ## Interactions (optional)
 
