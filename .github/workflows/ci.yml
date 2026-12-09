@@ -21,3 +21,5 @@ jobs:
         run: yarn sanity typegen generate && git diff --exit-code sanity.types.ts
       - name: Typecheck
         run: yarn typecheck
+      - name: Unused files & dependencies (Knip)
+        run: yarn knip

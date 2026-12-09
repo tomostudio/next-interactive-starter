@@ -46,6 +46,13 @@ export type BlockContent = Array<{
   _key: string;
 }>;
 
+export type HomeReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "home";
+};
+
 export type SanityImageAssetReference = {
   _ref: string;
   _type: "reference";
@@ -60,6 +67,17 @@ export type GeneralSettings = {
   _updatedAt: string;
   _rev: string;
   webTitle: string;
+  menu?: Array<{
+    label: string;
+    type: "internal" | "external" | "email" | "phone";
+    internal?: HomeReference;
+    url?: string;
+    email?: string;
+    phone?: string;
+    newTab?: boolean;
+    _type: "link";
+    _key: string;
+  }>;
   seo?: {
     seo_description: string;
     seo_keywords: string;
@@ -105,6 +123,13 @@ export type Footer = {
   }>;
 };
 
+export type SanityFileAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.fileAsset";
+};
+
 export type Home = {
   _id: string;
   _type: "home";
@@ -132,6 +157,30 @@ export type Home = {
     crop?: SanityImageCrop;
     alt?: string;
     _type: "image";
+  };
+  video?: {
+    file?: {
+      asset?: SanityFileAssetReference;
+      media?: unknown;
+      _type: "file";
+    };
+    poster?: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      alt?: string;
+      _type: "image";
+    };
+  };
+  cta?: {
+    label: string;
+    type: "internal" | "external" | "email" | "phone";
+    internal?: HomeReference;
+    url?: string;
+    email?: string;
+    phone?: string;
+    newTab?: boolean;
   };
 };
 
@@ -304,11 +353,13 @@ export type Geopoint = {
 
 export type AllSanitySchemaTypes =
   | BlockContent
+  | HomeReference
   | SanityImageAssetReference
   | GeneralSettings
   | SanityImageCrop
   | SanityImageHotspot
   | Footer
+  | SanityFileAssetReference
   | Home
   | SanityReleaseMetadata
   | SystemRelease
@@ -327,7 +378,7 @@ export type AllSanitySchemaTypes =
 
 // Source: app/(home)/queries.ts
 // Variable: HOME_PAGE_QUERY
-// Query: *[_type == "home"][0] {    title,    description,    image { ..., asset-> { _id, url, metadata { lqip, dimensions } } }  }
+// Query: *[_type == "home"][0] {    title,    description,    image { ..., asset-> { _id, url, metadata { lqip, dimensions } } },    video {      file { asset-> { url } },      poster { ..., asset-> { _id, url, metadata { lqip, dimensions } } }    },    cta { ..., internal-> { _type, "slug": slug.current } }  }
 export type HOME_PAGE_QUERY_RESULT = {
   title: string;
   description: BlockContent | null;
@@ -345,6 +396,40 @@ export type HOME_PAGE_QUERY_RESULT = {
     crop?: SanityImageCrop;
     alt?: string;
     _type: "image";
+  } | null;
+  video: {
+    file: {
+      asset: {
+        url: string;
+      } | null;
+    } | null;
+    poster: {
+      asset: {
+        _id: string;
+        url: string;
+        metadata: {
+          lqip: string | null;
+          dimensions: SanityImageDimensions | null;
+        } | null;
+      } | null;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      alt?: string;
+      _type: "image";
+    } | null;
+  } | null;
+  cta: {
+    label: string;
+    type: "email" | "external" | "internal" | "phone";
+    internal: {
+      _type: "home";
+      slug: null;
+    } | null;
+    url?: string;
+    email?: string;
+    phone?: string;
+    newTab?: boolean;
   } | null;
 } | null;
 
@@ -395,7 +480,7 @@ export type METADATA_SETTINGS_QUERY_RESULT = {
 
 // Source: utils/fetchPageData/constants.ts
 // Variable: SETTINGS_QUERY
-// Query: *[_type == "generalSettings"][0]
+// Query: *[_type == "generalSettings"][0] {  ...,  menu[] { ..., internal-> { _type, "slug": slug.current } }}
 export type SETTINGS_QUERY_RESULT = {
   _id: string;
   _type: "generalSettings";
@@ -403,6 +488,20 @@ export type SETTINGS_QUERY_RESULT = {
   _updatedAt: string;
   _rev: string;
   webTitle: string;
+  menu: Array<{
+    label: string;
+    type: "email" | "external" | "internal" | "phone";
+    internal: {
+      _type: "home";
+      slug: null;
+    } | null;
+    url?: string;
+    email?: string;
+    phone?: string;
+    newTab?: boolean;
+    _type: "link";
+    _key: string;
+  }> | null;
   seo?: {
     seo_description: string;
     seo_keywords: string;
@@ -438,11 +537,11 @@ export type FOOTER_QUERY_RESULT = {
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '\n  *[_type == "home"][0] {\n    title,\n    description,\n    image { ..., asset-> { _id, url, metadata { lqip, dimensions } } }\n  }\n': HOME_PAGE_QUERY_RESULT;
+    '\n  *[_type == "home"][0] {\n    title,\n    description,\n    image { ..., asset-> { _id, url, metadata { lqip, dimensions } } },\n    video {\n      file { asset-> { url } },\n      poster { ..., asset-> { _id, url, metadata { lqip, dimensions } } }\n    },\n    cta { ..., internal-> { _type, "slug": slug.current } }\n  }\n': HOME_PAGE_QUERY_RESULT;
     '*[_type == "home"][0] { seo }': HOME_METADATA_QUERY_RESULT;
     '{\n  "updatedAt": *[_type in ["home", "generalSettings"]] | order(_updatedAt desc)[0]._updatedAt,\n  "docs": *[_type in $types && defined(slug.current)] { _type, "slug": slug.current, _updatedAt }\n}': SITEMAP_QUERY_RESULT;
     '*[_type == "generalSettings"][0] { webTitle, seo }': METADATA_SETTINGS_QUERY_RESULT;
-    '*[_type == "generalSettings"][0]': SETTINGS_QUERY_RESULT;
+    '*[_type == "generalSettings"][0] {\n  ...,\n  menu[] { ..., internal-> { _type, "slug": slug.current } }\n}': SETTINGS_QUERY_RESULT;
     '*[_type == "footer"][0]': FOOTER_QUERY_RESULT;
   }
 }

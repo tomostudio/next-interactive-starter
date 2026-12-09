@@ -1,5 +1,5 @@
 import { defineField, defineType } from "sanity"
-import { createSeoField } from "../shared/fields"
+import { createSeoField, linkArrayMember } from "../shared/fields"
 
 export default defineType({
   name: "generalSettings",
@@ -12,6 +12,13 @@ export default defineType({
       title: "Website Title",
       type: "string",
       validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: "menu",
+      title: "Menu",
+      description: "Header navigation.",
+      type: "array",
+      of: [linkArrayMember],
     }),
     createSeoField({
       title: "Default SEO",

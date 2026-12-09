@@ -1,3 +1,4 @@
+import type { LinkValue } from "@/utils/linkHref"
 import type { PortableRichText, SanityImage } from "./sanity"
 
 export interface SeoData {
@@ -10,6 +11,7 @@ export interface SeoData {
 export interface SettingData {
   webTitle?: string
   seo?: SeoData
+  menu?: (LinkValue & { _key?: string })[]
 }
 
 export interface SocialLink {

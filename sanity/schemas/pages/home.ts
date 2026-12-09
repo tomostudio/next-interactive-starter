@@ -1,5 +1,10 @@
 import { defineField, defineType } from "sanity"
-import { createImageField, createSeoField } from "../shared/fields"
+import {
+  createImageField,
+  createLinkField,
+  createSeoField,
+  createVideoField,
+} from "../shared/fields"
 
 /** Singleton — mounted in deskStructure as S.document().documentId("home"). */
 export default defineType({
@@ -32,6 +37,8 @@ export default defineType({
       group: "content",
       required: false,
     }),
+    createVideoField({ name: "video", title: "Video", group: "content" }),
+    createLinkField({ name: "cta", title: "Button", group: "content" }),
   ],
   preview: {
     prepare: () => ({ title: "Home" }),

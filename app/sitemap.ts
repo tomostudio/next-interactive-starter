@@ -1,19 +1,16 @@
 import type { MetadataRoute } from "next"
 import { defineQuery } from "next-sanity"
 import { sanityFetch } from "@/sanity/lib/fetch"
+import { PAGE_ROUTES, ROUTES_BY_TYPE } from "@/utils/routes"
 import { SITE_BASE_URL } from "@/utils/siteUrl"
 
 export const revalidate = 3600
 
-/** Fixed routes (singletons). Add new ones here. */
-const STATIC_ROUTES = ["/"]
-
 /**
- * Detail pages from Sanity: document `_type` → URL. Every published document
- * of these types with a `slug` gets a sitemap entry, e.g.
- *   post: (slug) => `/news/${slug}`,
+ * Fixed pages (`PAGE_ROUTES`) plus every published document of the types in
+ * `ROUTES_BY_TYPE` that has a slug — both maps live in `utils/routes.ts`.
  */
-const ROUTES_BY_TYPE: Partial<Record<string, (slug: string) => string>> = {}
+const STATIC_ROUTES = [...new Set(Object.values(PAGE_ROUTES))]
 
 /** Typed by hand: the generated type is `never` until a schema with a slug exists. */
 interface SitemapData {

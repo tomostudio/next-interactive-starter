@@ -1,6 +1,6 @@
 {
   "name": "project-name",
-  "description": "Project Name \u2014 website by TOMO Studio",
+  "description": "Project Name — website by TOMO Studio",
   "author": "TOMO Studio <hello@tomostudio.id> (https://tomostudio.id)",
   "version": "1.0.0",
   "private": true,
@@ -16,6 +16,7 @@
     "format": "biome format --write .",
     "check:write": "biome check --write .",
     "typecheck": "next typegen && tsc --noEmit",
+    "knip": "knip",
     "prepare": "husky",
     "typegen": "sanity schema extract --enforce-required-fields --force --path ./sanity/schema.json && sanity typegen generate",
     "test:e2e": "playwright test",
@@ -62,6 +63,7 @@
     "@types/react-dom": "^19.3.0",
     "babel-plugin-react-compiler": "^1.0.0",
     "husky": "^9.1.7",
+    "knip": "^6.54.0",
     "lint-staged": "^17.6.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3"
